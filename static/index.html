@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="GRC Navigator is a policy, compliance, and CMMC readiness workspace." />
+  <title>GRC Navigator</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="GRC Navigator home">
+        <span class="brand-mark">G</span>
+        <span><strong>GRC Navigator</strong><small>Assurance workspace</small></span>
+      </a>
+
+      <nav class="nav-list" aria-label="Primary navigation">
+        <button class="nav-item active" data-route="dashboard"><span>⌂</span>Dashboard</button>
+        <button class="nav-item" data-route="ask"><span>✦</span>Ask GRC</button>
+        <button class="nav-item" data-route="documents"><span>▤</span>Documents</button>
+        <button class="nav-item" data-route="assessments"><span>◫</span>Assessments</button>
+        <button class="nav-item" data-route="poams"><span>◇</span>POA&amp;Ms</button>
+        <div class="nav-label">Learn</div>
+        <button class="nav-item" data-route="grc"><span>◎</span>GRC Fundamentals</button>
+        <button class="nav-item" data-route="cmmc"><span>◉</span>CMMC</button>
+        <button class="nav-item" data-route="frameworks"><span>⌘</span>Frameworks</button>
+        <button class="nav-item" data-route="architecture"><span>↗</span>Project</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <div><strong>Local workspace</strong><small id="aiStatus">Checking configuration…</small></div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+        <div>
+          <p class="topbar-kicker" id="pageKicker">Workspace overview</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="trust-badge">Source-aware AI</span>
+          <button class="button small" data-go="ask">Ask a question</button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page active" id="page-dashboard" data-title="Dashboard" data-kicker="Workspace overview">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <span class="eyebrow">Practical governance, risk, and compliance</span>
+              <h2>Turn policies and controls into an evidence-ready program.</h2>
+              <p>Search internal documents, learn GRC concepts, monitor readiness, and track remediation—without mixing organization policy with general guidance.</p>
+              <div class="hero-actions">
+                <button class="button light" data-go="documents">Add documents</button>
+                <button class="button ghost-light" data-go="assessments">Review controls</button>
+              </div>
+            </div>
+            <div class="hero-orbit" aria-hidden="true">
+              <div class="orbit-ring ring-one"></div>
+              <div class="orbit-ring ring-two"></div>
+              <div class="orbit-center"><span>GRC</span><small>continuous assurance</small></div>
+              <span class="orbit-node node-one">Policy</span>
+              <span class="orbit-node node-two">Risk</span>
+              <span class="orbit-node node-three">Evidence</span>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card"><span>Readiness indicator</span><strong id="metricReadiness">0%</strong><small>Family-level starter assessment</small></article>
+            <article class="metric-card"><span>Assessment progress</span><strong id="metricProgress">0%</strong><small>Families reviewed</small></article>
+            <article class="metric-card"><span>Evidence coverage</span><strong id="metricEvidence">0%</strong><small>Families with evidence</small></article>
+            <article class="metric-card"><span>Open POA&amp;Ms</span><strong id="metricPoams">0</strong><small id="metricHighRisk">0 high-risk items</small></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="card readiness-card">
+              <div class="card-heading">
+                <div><span class="section-label">Compliance overview</span><h3>Readiness by control family</h3></div>
+                <span class="info-pill">Not an official score</span>
+              </div>
+              <div class="readiness-layout">
+                <div class="donut" id="readinessDonut"><div><strong id="donutValue">0%</strong><span>readiness</span></div></div>
+                <div class="family-bars" id="dashboardFamilies"></div>
+              </div>
+            </article>
+
+            <article class="card snapshot-card">
+              <div class="card-heading"><div><span class="section-label">Knowledge base</span><h3>Workspace snapshot</h3></div></div>
+              <div class="snapshot-row"><span>Organization documents</span><strong id="snapshotDocuments">0</strong></div>
+              <div class="snapshot-row"><span>Indexed text chunks</span><strong id="snapshotChunks">0</strong></div>
+              <div class="snapshot-row"><span>High-risk gaps</span><strong id="snapshotRisk">0</strong></div>
+              <div class="callout compact"><strong>Start with scope.</strong><p>Define systems, information flows, people, facilities, and service providers before judging control readiness.</p></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid lower-grid">
+            <article class="card">
+              <div class="card-heading"><div><span class="section-label">Next actions</span><h3>Build an evidence trail</h3></div></div>
+              <div class="journey-list">
+                <button data-go="documents"><span>1</span><div><strong>Index authoritative documents</strong><small>Policies, standards, procedures, and evidence narratives</small></div></button>
+                <button data-go="assessments"><span>2</span><div><strong>Assess control families</strong><small>Record status, owner, evidence count, and notes</small></div></button>
+                <button data-go="poams"><span>3</span><div><strong>Track remediation</strong><small>Assign gaps, milestones, severity, and target dates</small></div></button>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-heading"><div><span class="section-label">Activity</span><h3>Recent workspace changes</h3></div></div>
+              <div class="activity-list" id="activityList"><p class="empty-state">No activity yet.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-ask" data-title="Ask GRC" data-kicker="Source-grounded assistance">
+          <div class="page-intro">
+            <div><span class="eyebrow dark">Controlled retrieval</span><h2>Ask with a clear source boundary.</h2><p>Choose where the assistant is allowed to look. Every answer includes source references, and internal policy is never silently replaced with general advice.</p></div>
+          </div>
+
+          <div class="ask-layout">
+            <article class="card ask-card">
+              <div class="mode-selector" role="tablist" aria-label="Question source mode">
+                <button class="mode-button active" data-mode="organization"><strong>Organization</strong><small>Uploaded documents only</small></button>
+                <button class="mode-button" data-mode="grc"><strong>GRC Knowledge</strong><small>Curated public sources</small></button>
+                <button class="mode-button" data-mode="combined"><strong>Combined</strong><small>Clearly separates both</small></button>
+              </div>
+              <div class="mode-notice" id="modeNotice"><strong>Organization mode:</strong> unsupported questions return “I don't know based on the provided documents.”</div>
+              <label for="questionInput">Your question</label>
+              <textarea id="questionInput" placeholder="What does our incident response policy require after a suspected breach?"></textarea>
+              <div class="prompt-row" id="promptSuggestions">
+                <button>What is our password policy?</button>
+                <button>How do I report an incident?</button>
+                <button>Who approves privileged access?</button>
+              </div>
+              <div class="ask-actions"><span id="askHint">Answers are generated only from selected sources.</span><button class="button" id="askButton">Generate answer</button></div>
+            </article>
+
+            <aside class="card source-guide">
+              <span class="section-label">Source guide</span>
+              <h3>Which mode should I use?</h3>
+              <div class="guide-item"><span>01</span><div><strong>Organization</strong><p>Use for “What does our policy say?” and internal procedures.</p></div></div>
+              <div class="guide-item"><span>02</span><div><strong>GRC Knowledge</strong><p>Use for general concepts, CMMC orientation, evidence, and risk terminology.</p></div></div>
+              <div class="guide-item"><span>03</span><div><strong>Combined</strong><p>Compare internal requirements with general guidance while keeping the distinction visible.</p></div></div>
+            </aside>
+          </div>
+
+          <article class="card answer-panel" id="answerPanel">
+            <div class="answer-header"><div><span class="section-label">Assistant response</span><h3 id="answerMode">Organization documents</h3></div><button class="text-button" id="copyAnswer">Copy answer</button></div>
+            <div class="answer-content muted" id="answerContent">Ask a question to see a grounded answer.</div>
+            <div class="citation-list" id="citationList"></div>
+          </article>
+        </section>
+
+        <section class="page" id="page-documents" data-title="Documents" data-kicker="Internal knowledge base">
+          <div class="page-intro split-intro">
+            <div><span class="eyebrow dark">Document intelligence</span><h2>Index the policies that govern your organization.</h2><p>Upload policies, standards, procedures, and text-based evidence. The Organization Q&amp;A mode is restricted to these documents.</p></div>
+            <div class="mini-stat"><strong id="documentCount">0</strong><span>documents indexed</span></div>
+          </div>
+
+          <div class="documents-grid">
+            <article class="card upload-card">
+              <div class="upload-zone" id="uploadZone">
+                <input type="file" id="fileInput" multiple accept=".pdf,.docx,.txt,.md" />
+                <div class="upload-icon">⇧</div>
+                <h3>Drop files here or browse</h3>
+                <p>PDF, DOCX, TXT, or Markdown · up to <span id="uploadLimit">20</span> MB each</p>
+                <button class="button secondary" id="browseButton" type="button">Choose files</button>
+              </div>
+              <div class="selected-files" id="selectedFiles"></div>
+              <div class="upload-footer"><span id="uploadStatus">No files selected.</span><button class="button" id="uploadButton" disabled>Upload and index</button></div>
+            </article>
+
+            <article class="card security-note">
+              <span class="section-label">Processing model</span><h3>What happens to a document?</h3>
+              <ol><li>Text is extracted locally by the backend.</li><li>Content is split into overlapping source chunks.</li><li>Embeddings support semantic retrieval.</li><li>Answers cite the relevant source chunks.</li></ol>
+              <div class="callout compact"><strong>Current limitation</strong><p>Scanned image-only PDFs need OCR and are not supported in this version.</p></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-heading"><div><span class="section-label">Indexed library</span><h3>Organization documents</h3></div><button class="text-button danger" id="clearDocuments">Clear all</button></div>
+            <div class="document-list" id="documentList"><p class="empty-state">No documents indexed yet.</p></div>
+          </article>
+        </section>
+
+        <section class="page" id="page-assessments" data-title="Assessments" data-kicker="Readiness tracking">
+          <div class="page-intro split-intro">
+            <div><span class="eyebrow dark">Family-level starter assessment</span><h2>See where implementation and evidence need attention.</h2><p>Track a high-level status for the 14 NIST SP 800-171 control families. This is a readiness workflow—not an official CMMC assessment or SPRS score.</p></div>
+            <div class="score-stack"><strong id="assessmentScore">0%</strong><span>readiness indicator</span></div>
+          </div>
+          <div class="assessment-legend">
+            <span><i class="legend-dot implemented"></i>Implemented</span><span><i class="legend-dot partial"></i>Partial</span><span><i class="legend-dot not-implemented"></i>Not implemented</span><span><i class="legend-dot not-assessed"></i>Not assessed</span>
+          </div>
+          <div class="assessment-list" id="assessmentList"></div>
+        </section>
+
+        <section class="page" id="page-poams" data-title="POA&Ms" data-kicker="Remediation management">
+          <div class="page-intro split-intro">
+            <div><span class="eyebrow dark">Plans of action and milestones</span><h2>Turn known gaps into owned, time-bound work.</h2><p>Track weaknesses, owners, severity, dates, and progress. POA&amp;M eligibility depends on the applicable framework and contract.</p></div>
+            <button class="button" id="newPoamButton">Add POA&amp;M item</button>
+          </div>
+
+          <article class="card poam-form-card hidden" id="poamFormCard">
+            <div class="card-heading"><div><span class="section-label">New remediation item</span><h3>Document the gap</h3></div><button class="text-button" id="closePoamForm">Cancel</button></div>
+            <form id="poamForm" class="poam-form">
+              <label>Title<input name="title" required placeholder="Example: Complete quarterly access reviews" /></label>
+              <label>Control reference<input name="control_ref" placeholder="AC / 3.1.1" /></label>
+              <label>Severity<select name="severity"><option>low</option><option selected>medium</option><option>high</option><option>critical</option></select></label>
+              <label>Owner<input name="owner" placeholder="Control owner" /></label>
+              <label>Target date<input type="date" name="due_date" /></label>
+              <label>Status<select name="status"><option value="open">Open</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="closed">Closed</option><option value="accepted">Accepted</option></select></label>
+              <label class="full-width">Description<textarea name="description" placeholder="Describe the weakness, milestones, and expected closure evidence."></textarea></label>
+              <div class="form-actions full-width"><button class="button" type="submit">Create item</button></div>
+            </form>
+          </article>
+
+          <div class="poam-board" id="poamBoard"></div>
+        </section>
+
+        <section class="page" id="page-grc" data-title="GRC Fundamentals" data-kicker="Learn the operating model">
+          <div class="knowledge-hero">
+            <span class="eyebrow">GRC fundamentals</span><h2>Connect business direction, uncertainty, and obligations.</h2><p>GRC works best as an operating model: governance sets direction, risk informs decisions, and compliance validates obligations.</p>
+          </div>
+
+          <div class="three-pillars">
+            <article><span>G</span><h3>Governance</h3><p>Defines direction, accountability, policies, decision rights, oversight, and acceptable risk.</p></article>
+            <article><span>R</span><h3>Risk</h3><p>Identifies uncertainty, estimates likelihood and impact, prioritizes treatment, and monitors residual exposure.</p></article>
+            <article><span>C</span><h3>Compliance</h3><p>Evaluates adherence to laws, regulations, contracts, standards, and internal requirements.</p></article>
+          </div>
+
+          <div class="content-grid">
+            <article class="card article-card"><span class="section-label">Document hierarchy</span><h3>From intent to execution</h3><div class="hierarchy"><div><strong>Policy</strong><span>Mandatory management direction</span></div><div><strong>Standard</strong><span>Specific mandatory requirements</span></div><div><strong>Procedure</strong><span>Step-by-step execution</span></div><div><strong>Guideline</strong><span>Recommended flexible practice</span></div></div></article>
+            <article class="card article-card"><span class="section-label">Evidence quality</span><h3>What makes evidence defensible?</h3><ul class="check-list"><li>Relevant to the requirement</li><li>Current for the assessment period</li><li>Attributable to a system or owner</li><li>Consistent with actual operations</li><li>Protected from unauthorized change</li></ul></article>
+          </div>
+
+          <article class="card lifecycle-card"><span class="section-label">Continuous lifecycle</span><h3>A practical GRC operating rhythm</h3><div class="lifecycle"><div><span>01</span><strong>Scope</strong><small>Systems, obligations, stakeholders</small></div><div><span>02</span><strong>Assess</strong><small>Risk, controls, and evidence</small></div><div><span>03</span><strong>Treat</strong><small>Implement, transfer, accept, avoid</small></div><div><span>04</span><strong>Validate</strong><small>Examine, interview, and test</small></div><div><span>05</span><strong>Monitor</strong><small>Changes, metrics, and exceptions</small></div></div></article>
+
+          <article class="card glossary-card"><div class="card-heading"><div><span class="section-label">Quick reference</span><h3>GRC glossary</h3></div></div><div class="glossary-grid"><div><strong>Control</strong><p>A safeguard or countermeasure used to manage risk.</p></div><div><strong>Inherent risk</strong><p>Risk before considering the effect of controls.</p></div><div><strong>Residual risk</strong><p>Risk remaining after controls and treatment.</p></div><div><strong>Finding</strong><p>A documented condition identified during assessment.</p></div><div><strong>Exception</strong><p>An approved, time-bound deviation from a requirement.</p></div><div><strong>Attestation</strong><p>A formal assertion that specified conditions are true.</p></div></div></article>
+        </section>
+
+        <section class="page" id="page-cmmc" data-title="CMMC" data-kicker="Defense industrial base readiness">
+          <div class="cmmc-hero">
+            <div><span class="eyebrow">Cybersecurity Maturity Model Certification</span><h2>Organize the path from scope to assessment.</h2><p>CMMC helps the Department of Defense verify that contractors safeguard FCI and CUI on relevant information systems.</p><div class="hero-actions"><button class="button light" data-go="assessments">Open readiness assessment</button><button class="button ghost-light" data-go="ask">Ask about CMMC</button></div></div>
+            <div class="cmmc-mark"><strong>3</strong><span>program levels</span><small>32 CFR Part 170</small></div>
+          </div>
+
+          <div class="notice-banner"><strong>Version awareness matters.</strong><span>The current CMMC rule uses NIST SP 800-171 Revision 2 for Level 2. Do not silently mix Revision 2 and Revision 3 requirements.</span></div>
+
+          <div class="level-grid">
+            <article class="level-card"><span class="level-number">01</span><p class="section-label">Foundational</p><h3>Level 1</h3><p>Basic safeguarding requirements from FAR 52.204-21 for FCI.</p><ul><li>Annual self-assessment</li><li>Annual affirmation</li><li>All requirements must be met</li><li>No POA&amp;Ms permitted</li></ul></article>
+            <article class="level-card featured"><span class="level-number">02</span><p class="section-label">Advanced</p><h3>Level 2</h3><p>NIST SP 800-171 Revision 2 requirements for protecting CUI.</p><ul><li>Self or C3PAO path depends on contract</li><li>Affirmation requirements apply</li><li>Conditional status is rule-limited</li><li>Scope and evidence are critical</li></ul></article>
+            <article class="level-card"><span class="level-number">03</span><p class="section-label">Expert</p><h3>Level 3</h3><p>Selected NIST SP 800-172 enhanced requirements for higher-priority programs.</p><ul><li>Final Level 2 C3PAO prerequisite</li><li>DCMA DIBCAC assessment</li><li>Annual affirmation</li><li>Enhanced threat protection</li></ul></article>
+          </div>
+
+          <article class="card journey-card"><div class="card-heading"><div><span class="section-label">Readiness journey</span><h3>From contract requirement to maintained status</h3></div></div><div class="journey-track"><div><span>1</span><strong>Determine applicability</strong><small>Review solicitation, contract clauses, FCI, and CUI.</small></div><div><span>2</span><strong>Define scope</strong><small>Map assets, data flows, facilities, people, and providers.</small></div><div><span>3</span><strong>Assess gaps</strong><small>Evaluate requirements through examine, interview, and test.</small></div><div><span>4</span><strong>Implement and evidence</strong><small>Align actual operation, documentation, and artifacts.</small></div><div><span>5</span><strong>Assess and affirm</strong><small>Complete the required assessment path and affirmation.</small></div><div><span>6</span><strong>Continuously monitor</strong><small>Maintain status, evidence, ownership, and change control.</small></div></div></article>
+
+          <div class="content-grid">
+            <article class="card article-card"><span class="section-label">Assessment readiness</span><h3>Evidence should tell one story</h3><p>Policies, system descriptions, configurations, tickets, logs, interviews, and test results should agree about how the requirement operates.</p><div class="callout compact"><strong>Common risk</strong><p>A polished policy that does not match system behavior can create more scrutiny, not less.</p></div></article>
+            <article class="card article-card"><span class="section-label">Official sources</span><h3>Verify before relying</h3><div class="official-links"><a href="https://www.ecfr.gov/current/title-32/part-170" target="_blank" rel="noreferrer">32 CFR Part 170 <span>↗</span></a><a href="https://www.acq.osd.mil/cmmc/" target="_blank" rel="noreferrer">DoD CMMC Program <span>↗</span></a><a href="https://csrc.nist.gov/pubs/sp/800/171/r2/upd1/final" target="_blank" rel="noreferrer">NIST SP 800-171 Rev. 2 <span>↗</span></a><a href="https://csrc.nist.gov/pubs/sp/800/171/a/r2/final" target="_blank" rel="noreferrer">NIST SP 800-171A Rev. 2 <span>↗</span></a></div></article>
+          </div>
+          <p class="source-date">Educational content reviewed June 2026. Contract language and current official sources control.</p>
+        </section>
+
+        <section class="page" id="page-frameworks" data-title="Frameworks" data-kicker="Compliance library">
+          <div class="page-intro"><div><span class="eyebrow dark">Framework library</span><h2>Build once, map carefully, and preserve context.</h2><p>One implementation may support multiple obligations, but crosswalks are not proof of equivalence. Each framework keeps its own scope, language, evidence expectations, and assessment rules.</p></div></div>
+          <div class="framework-grid">
+            <article class="framework-card active-framework"><span>CMMC</span><h3>Defense contractor assurance</h3><p>FCI/CUI safeguarding and assessment requirements under the DoD CMMC Program.</p><small>Active workspace</small></article>
+            <article class="framework-card"><span>NIST 800-171</span><h3>CUI protection</h3><p>Security requirements for protecting CUI in nonfederal systems and organizations.</p><small>Knowledge support</small></article>
+            <article class="framework-card future"><span>NIST CSF 2.0</span><h3>Cyber risk outcomes</h3><p>Govern, Identify, Protect, Detect, Respond, and Recover outcomes.</p><small>Planned assessment module</small></article>
+            <article class="framework-card future"><span>ISO 27001</span><h3>ISMS requirements</h3><p>Risk-based information security management system requirements.</p><small>Planned crosswalk</small></article>
+            <article class="framework-card future"><span>SOC 2</span><h3>Trust Services Criteria</h3><p>Controls relevant to security, availability, processing integrity, confidentiality, and privacy.</p><small>Planned evidence map</small></article>
+            <article class="framework-card future"><span>HIPAA</span><h3>Protected health information</h3><p>Administrative, physical, and technical safeguards for regulated health information.</p><small>Planned knowledge pack</small></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-architecture" data-title="Project" data-kicker="Portfolio architecture">
+          <div class="page-intro"><div><span class="eyebrow dark">Interview-ready engineering story</span><h2>A practical full-stack RAG and GRC workflow.</h2><p>This project demonstrates retrieval, source boundaries, document processing, structured compliance data, API design, and a polished responsive interface.</p></div></div>
+          <div class="architecture-flow"><div><span>01</span><strong>Ingest</strong><small>PDF, DOCX, TXT, Markdown</small></div><i>→</i><div><span>02</span><strong>Extract &amp; chunk</strong><small>Source-aware text segments</small></div><i>→</i><div><span>03</span><strong>Embed &amp; retrieve</strong><small>Semantic similarity</small></div><i>→</i><div><span>04</span><strong>Ground &amp; cite</strong><small>Strict answer boundaries</small></div></div>
+          <div class="content-grid">
+            <article class="card article-card"><span class="section-label">Backend</span><h3>FastAPI + SQLite</h3><ul class="check-list"><li>Typed REST endpoints</li><li>Document and chunk persistence</li><li>Assessment and POA&amp;M workflows</li><li>Upload validation and safe filenames</li><li>Health and configuration endpoints</li></ul></article>
+            <article class="card article-card"><span class="section-label">AI safety</span><h3>Source-aware retrieval</h3><ul class="check-list"><li>Internal-only policy mode</li><li>Curated GRC knowledge mode</li><li>Clearly labeled combined mode</li><li>Exact unknown-answer behavior</li><li>Source excerpts and relevance scores</li></ul></article>
+            <article class="card article-card"><span class="section-label">Frontend</span><h3>Responsive single-page UI</h3><ul class="check-list"><li>Dashboard and readiness graph</li><li>Document and control workflows</li><li>Accessible navigation</li><li>Reusable design system</li><li>No frontend build step required</li></ul></article>
+            <article class="card article-card"><span class="section-label">Next production steps</span><h3>Scale and harden</h3><ul class="check-list"><li>Authentication and role-based access</li><li>Postgres with pgvector</li><li>Object storage and malware scanning</li><li>OCR and asynchronous processing</li><li>Immutable audit events and exports</li></ul></article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

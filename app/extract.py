@@ -12,16 +12,16 @@ def extract_text(path: Path) -> str:
 
     if suffix == ".pdf":
         reader = PdfReader(str(path))
-        pages = []
+        pages: list[str] = []
         for page_number, page in enumerate(reader.pages, start=1):
             text = page.extract_text() or ""
             if text.strip():
-                pages.append(f"[Page {page_number}]\n{text}")
+                pages.append(f"[Page {page_number}]\n{text.strip()}")
         return "\n\n".join(pages)
 
     if suffix == ".docx":
-        doc = Document(str(path))
-        paragraphs = [p.text for p in doc.paragraphs if p.text.strip()]
-        return "\n".join(paragraphs)
+        document = Document(str(path))
+        paragraphs = [paragraph.text.strip() for paragraph in document.paragraphs if paragraph.text.strip()]
+        return "\n\n".join(paragraphs)
 
     raise ValueError(f"Unsupported file type: {suffix}")
